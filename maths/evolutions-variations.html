@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Évolutions et variations — Première Académie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#16212C; --muted:#5B6877; --line:#D3DAE2; --accent:#1B5FB3;
+  --socle:#2A64C4; --socle-bg:#E4EDFB;
+  --ident:#6D48B8; --ident-bg:#EEE8F9;
+  --data:#16805A; --data-bg:#E1F3EA;
+  --run:#C44A2F; --run-bg:#FBE8E3;
+  --app:#A0650F; --app-bg:#FAF0DE;
+  --pil:#4F5E6E; --pil-bg:#E7ECF1;
+  --f-disp:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#0E141B; --surface:#161F29; --ink:#E3E9EF; --muted:#9AA7B4; --line:#2C3846; --accent:#79AEF2;
+  --socle:#78A7F2; --socle-bg:#172841; --ident:#B39AEC; --ident-bg:#251D3B; --data:#55C997; --data-bg:#122B21;
+  --run:#F2917A; --run-bg:#3A1E18; --app:#E6B462; --app-bg:#332710; --pil:#A9B6C3; --pil-bg:#1E2834; color-scheme:dark }}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body)}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 64px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:14px}
+nav.toc p{font:700 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:t}
+nav.toc ol a{display:flex;gap:10px;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav.toc ol a::before{counter-increment:t;content:counter(t,decimal-leading-zero);font:500 11px/1.9 var(--f-mono);color:var(--muted)}
+nav.toc ol a:hover,nav.toc ol a:focus-visible{background:var(--surface);outline:none;box-shadow:inset 0 0 0 1px var(--line)}
+nav.toc .back{display:block;margin-bottom:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;font-weight:600}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px}nav.toc{position:static}nav.toc ol{grid-template-columns:1fr 1fr}}
+main{min-width:0}
+header.hero{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.eyebrow{font:700 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font:700 clamp(32px,5vw,50px)/1.05 var(--f-disp);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:700 28px/1.15 var(--f-disp);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance;display:flex;gap:14px;align-items:baseline}
+h2 .num{font:500 15px var(--f-mono);color:var(--accent)}
+h3{font:700 18px/1.3 var(--f-disp);margin:22px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:18px;color:var(--muted);max-width:64ch}
+section{padding-block:40px 8px;scroll-margin-top:12px}
+code,.mono{font:500 .86em var(--f-mono);background:var(--pil-bg);padding:1px 5px;border-radius:4px}
+pre{font:500 13px/1.5 var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:4px 10px 4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
+.chip i{width:11px;height:11px;border-radius:3px;display:block}
+.chip.soon{color:var(--muted);border-style:dashed;font-weight:400}
+.c-socle{background:var(--socle)}.c-ident{background:var(--ident)}.c-data{background:var(--data)}.c-run{background:var(--run)}.c-app{background:var(--app)}.c-pil{background:var(--pil)}
+figure{margin:18px 0 16px}
+.fig{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fig svg{display:block;width:100%;min-width:860px;height:auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;max-width:80ch}
+aside.ops{border-left:3px solid var(--accent);background:var(--surface);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;max-width:80ch}
+aside.ops b.t{display:block;font:700 11.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+aside.ops ul{margin:0;padding-left:18px}
+aside.ops li{margin:3px 0}
+aside.ops p:last-child{margin-bottom:0}
+aside.ana{border-color:var(--app)} aside.ana b.t{color:var(--app)}
+aside.warn{border-color:var(--run)} aside.warn b.t{color:var(--run)}
+svg .t{font:600 13.5px var(--f-body);fill:var(--ink)}
+svg .s{font:400 12px var(--f-body);fill:var(--muted)}
+svg .h{font:700 11.5px var(--f-body);letter-spacing:.09em;fill:var(--muted)}
+svg .m{font:500 11px var(--f-mono);fill:var(--muted)}
+svg .lbl{font:600 11.5px var(--f-body);fill:var(--ink);stroke:var(--surface);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+svg .n{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+svg .n.socle{fill:var(--socle-bg);stroke:var(--socle)} svg .n.ident{fill:var(--ident-bg);stroke:var(--ident)}
+svg .n.data{fill:var(--data-bg);stroke:var(--data)} svg .n.run{fill:var(--run-bg);stroke:var(--run)}
+svg .n.app{fill:var(--app-bg);stroke:var(--app)} svg .n.pil{fill:var(--pil-bg);stroke:var(--pil)}
+svg .e{fill:none;stroke:var(--muted);stroke-width:1.6}
+svg .e.d{stroke-dasharray:5 4}
+svg .life{stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 4}
+svg .mk{fill:var(--muted)}
+svg .bar{fill:var(--pil)} svg .bar.now{fill:var(--ident)} svg .bar.next{fill:var(--app)} svg .bar.end{fill:var(--run)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.card h3{margin-top:0}
+.card .tag{font:500 11px var(--f-mono);color:var(--muted)}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+.card li{margin:3px 0}
+.card p{font-size:14.5px;margin-bottom:6px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font:700 11.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0;list-style:none;padding:0;counter-reset:s}
+.steps li{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--ident);border-radius:8px;padding:10px 12px;font-size:14px;min-width:0}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:500 12px var(--f-mono);color:var(--ident)}
+.steps li strong{display:block;font-size:14.5px}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px;margin:18px 0}
+@media (max-width:700px){.arch{grid-template-columns:minmax(0,1fr)}.layer{grid-template-columns:minmax(0,1fr)!important}}
+.layers{display:grid;gap:10px;min-width:0}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:stretch}
+.layer>h4{margin:0;font:700 13px/1.25 var(--f-body);padding:10px;border-radius:8px;display:flex;align-items:center}
+.cells{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.cell{flex:1 1 130px;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:13.5px;font-weight:600;min-width:0;color:var(--ink);text-decoration:none}
+.cell small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+a.cell{border-width:2px;box-shadow:0 2px 0 var(--line)}
+a.cell small{color:var(--accent);font-weight:600}
+a.cell:hover,a.cell:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.Lp>h4{background:var(--pil-bg)} .Lp .cell{border-color:var(--pil)}
+.La>h4{background:var(--app-bg)} .La .cell{border-color:var(--app)}
+.Ld>h4{background:var(--data-bg)} .Ld .cell{border-color:var(--data)}
+.Li>h4{background:var(--ident-bg)} .Li .cell{border-color:var(--ident)}
+.Ls>h4{background:var(--socle-bg)} .Ls .cell{border-color:var(--socle)}
+.side{background:var(--run-bg);border:1px dashed var(--run);border-radius:8px;padding:12px;font-size:13.5px;display:flex;flex-direction:column;gap:8px}
+.side strong{font-size:13px}
+.side .cell{flex:0 0 auto;border-color:var(--run)}
+.qs{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:86ch}
+.qs li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.qs li span{display:block;color:var(--muted);font-size:14px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.three .card.old{border-top:3px solid var(--run)} .three .card.std{border-top:3px solid var(--data)} .three .card.nxt{border-top:3px solid var(--app)}
+.gl-tools input{font:400 16px var(--f-body);padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:min(360px,100%);margin:6px 0 14px}
+dl.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:0}
+dl.gl div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+dl.gl dt{font-weight:700;font-size:15px}
+dl.gl dd{margin:2px 0 0;color:var(--muted)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+
+.subj{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.state{font:600 11.5px var(--f-body);letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);white-space:nowrap}
+.state.encours{color:var(--app);border-color:var(--app);background:var(--app-bg)}
+.state.complet{color:var(--data);border-color:var(--data);background:var(--data-bg)}
+.cell .ch{font:500 11px var(--f-mono);color:var(--muted);display:block}
+.brick-desc{font-size:12.5px;font-weight:400;color:var(--muted);display:block;margin-top:4px}
+.empty{flex:1 1 100%;font-size:13.5px;color:var(--muted);border:1px dashed var(--line);border-radius:7px;padding:8px 10px}
+.rule{background:var(--surface);border:2px solid var(--socle);border-radius:12px;padding:16px 20px;margin:16px 0;max-width:86ch}
+.rule b.t{display:block;font:700 11.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--socle);margin-bottom:8px}
+.rule ul{margin:0;padding-left:18px}.rule li{margin:6px 0}
+.formula{font:600 17px/1.5 var(--f-body);text-align:center;background:var(--socle-bg);border-radius:8px;padding:10px 14px;margin:12px 0;max-width:86ch}
+.ex{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--data);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0;max-width:86ch}
+.ex h3{margin-top:0}
+.ex ol,.ex ul{margin:6px 0;padding-left:22px}.ex li{margin:4px 0}
+.lvl{font:600 11.5px var(--f-body);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.lvl.f{background:var(--data-bg);color:var(--data)}.lvl.m{background:var(--app-bg);color:var(--app)}.lvl.d{background:var(--run-bg);color:var(--run)}
+details.corr{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.corr summary{cursor:pointer;font-weight:700;color:var(--accent);list-style:none}
+details.corr summary::before{content:"▸ ";}
+details.corr[open] summary::before{content:"▾ ";}
+details.corr>div{margin-top:8px;background:var(--data-bg);border-radius:8px;padding:10px 14px}
+.errs{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:86ch}
+.errs li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--run);border-radius:0 8px 8px 0;padding:10px 14px}
+.done-box{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:600}
+.done-box input{width:20px;height:20px;accent-color:var(--data)}
+td:first-child{font-weight:400}
+table.small{min-width:0}
+.layer>h4{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+div.cell{border-style:dashed!important;background:transparent;color:var(--muted)}
+</style></head><body>
+<div class="wrap">
+<nav class="toc" aria-label="Sommaire">
+  <a class="back" href="../index.html">← Retour à Première Académie</a>
+  <p>Sommaire</p>
+  <ol><li><a href="#idee">L&#x27;idée du chapitre</a></li><li><a href="#vocabulaire">Vocabulaire</a></li><li><a href="#retenir">À retenir</a></li><li><a href="#exemples">Exemples résolus</a></li><li><a href="#erreurs">Erreurs classiques</a></li><li><a href="#exercices">Exercices</a></li><li><a href="#cahier">Pages du cahier</a></li></ol>
+</nav>
+<main>
+<header class="hero">
+  <p class="eyebrow">Mathématiques · Algèbre &amp; calcul · Ch. 2</p>
+  <h1>Évolutions et variations</h1>
+  <p class="lead">Proportions, taux d&#x27;évolution, coefficient multiplicateur.</p>
+  <label class="done-box"><input type="checkbox" data-done="evolutions-variations"> J'ai compris cette leçon</label>
+</header><section id="idee">
+  <h2><span class="num">01</span>L'idée du chapitre</h2>
+  <p>Ce chapitre répond à deux questions de tous les jours : « quelle part ? » et « de combien ça a changé ? ». Une proportion dit quelle part d'un groupe a une caractéristique (24 % des élèves de 1re sont en STMG). Une évolution dit comment une quantité change, en unités (+43 adhérents) ou en pourcentage (+61 %). Le coefficient multiplicateur permet d'enchaîner plusieurs hausses et baisses sans se tromper.</p>
+  <p>Le cahier ne donne pas de titre à ces pages : le titre reprend celui du programme officiel (automatismes « Évolutions et variations »).</p>
+</section>
+
+<section id="vocabulaire">
+  <h2><span class="num">02</span>Vocabulaire</h2>
+  <p>Exemple fil rouge (cahier) : une association avait 71 adhérents en 2010 et 114 en 2015.</p>
+  <dl class="gl">
+    <div><dt>Proportion</dt><dd>La part d'une sous-population dans le total : partie ÷ total. En fraction, en décimal ou en pourcentage.</dd></div>
+    <div><dt>Valeur initiale Vi, valeur finale Vf</dt><dd>La valeur de départ (71) et la valeur d'arrivée (114).</dd></div>
+    <div><dt>Variation absolue</dt><dd>Vf − Vi, dans l'unité de départ : 114 − 71 = 43 adhérents. Négative pour une baisse.</dd></div>
+    <div><dt>Taux d'évolution t</dt><dd>Aussi appelé variation relative : (Vf − Vi) ÷ Vi, exprimé en pourcentage.</dd></div>
+    <div><dt>Coefficient multiplicateur CM</dt><dd>Le nombre par lequel on multiplie Vi pour obtenir Vf. +20 % → 1,20 ; −20 % → 0,80.</dd></div>
+    <div><dt>Évolutions successives</dt><dd>Plusieurs évolutions à la suite (une hausse puis une baisse…).</dd></div>
+    <div><dt>Taux réciproque</dt><dd>Le taux qui ramène à la valeur de départ.</dd></div>
+  </dl>
+</section>
+
+<section id="retenir">
+  <h2><span class="num">03</span>À retenir</h2>
+  <div class="rule"><b class="t">Règles et formules</b><ul>
+    <li><strong>Proportion</strong> : p = partie ÷ total. x % de N = x ÷ 100 × N.</li>
+    <li><strong>Proportion d'une proportion</strong> : on multiplie. 10 % de 50 % = 0,10 × 0,50 = 5 %.</li>
+    <li><strong>Variation absolue</strong> = Vf − Vi.</li>
+    <li><strong>Taux d'évolution</strong> : t = (Vf − Vi) ÷ Vi. On divise toujours par la valeur de <strong>départ</strong>.</li>
+    <li><strong>Coefficient multiplicateur</strong> : CM = 1 + t. Hausse de 20 % → 1,20. Baisse de 20 % → 0,80.</li>
+    <li><strong>Valeur finale</strong> : Vf = Vi × CM. <strong>Valeur initiale</strong> : Vi = Vf ÷ CM (ou variation absolue ÷ t).</li>
+    <li><strong>Évolutions successives</strong> : CM global = CM₁ × CM₂, puis taux global = CM global − 1. On n'additionne <strong>jamais</strong> les pourcentages.</li>
+    <li><strong>Taux réciproque</strong> : CM réciproque = 1 ÷ CM, puis taux = CM réciproque − 1.</li>
+  </ul></div>
+  <div class="formula">t = (Vf − Vi) ÷ Vi &nbsp;&nbsp;·&nbsp;&nbsp; CM = 1 + t &nbsp;&nbsp;·&nbsp;&nbsp; Vf = Vi × CM</div>
+</section>
+
+<section id="exemples">
+  <h2><span class="num">04</span>Exemples résolus</h2>
+  <h3>Exemple 1 (cahier) : une proportion</h3>
+  <p>300 élèves sont en 1re, dont 72 en STMG. Groupe de référence : 300 ; partie : 72. p = 72 ÷ 300 = 0,24 = 24 %.</p>
+  <h3>Exemple 2 (cahier) : variation absolue et relative</h3>
+  <ol><li>Variation absolue : 114 − 71 = 43 adhérents de plus.</li><li>Taux : 43 ÷ 71 ≈ 0,606, soit environ +60,6 % (le cahier arrondit à 61 %, c'est correct).</li></ol>
+  <h3>Exemple 3 (cahier) : retrouver le prix de départ</h3>
+  <p>Un prix a baissé de 15 €, soit une baisse de 40 %.</p>
+  <ol><li>Vi = variation absolue ÷ t.</li><li>Vi = (−15) ÷ (−0,40) = 37,50 €.</li><li>Vérification : 40 % de 37,50 = 15 €, prix final 22,50 €.</li></ol>
+  <p>Même méthode dans le cahier : une hausse de 70 qui représente 8,75 % donne Vi = 70 ÷ 0,0875 = 800.</p>
+  <h3>Exemple 4 (cahier) : deux évolutions à la suite</h3>
+  <p>Un prix de 12 € augmente de 20 %, puis baisse de 20 % (le second taux est mal lisible dans le cahier).</p>
+  <ol><li>CM₁ = 1,20 : 12 × 1,20 = 14,40 €.</li><li>CM₂ = 0,80 : 14,40 × 0,80 = 11,52 €.</li><li>CM global = 1,20 × 0,80 = 0,96 : baisse de 4 %.</li></ol>
+  <aside class="ops"><b class="t">À retenir</b><p>+20 % puis −20 % ne ramène pas au prix de départ : le second pourcentage s'applique à un prix plus grand.</p></aside>
+  <h3>Exemple 5 (fiche d'exercices) : proportion d'une proportion</h3>
+  <p>10 % de 50 % de 840 : 0,10 × 0,50 × 840 = 42.</p>
+</section>
+
+<section id="erreurs">
+  <h2><span class="num">05</span>Erreurs classiques</h2>
+  <ul class="errs">
+    <li><strong>Additionner les pourcentages.</strong> +20 % puis −20 % font −4 %, pas 0 %.</li>
+    <li><strong>Diviser par la valeur finale.</strong> Le taux se calcule par rapport à Vi.</li>
+    <li><strong>Se tromper de CM pour une baisse.</strong> −20 % donne 0,80, pas 0,20 ni −0,20.</li>
+    <li><strong>Confondre variation absolue et relative.</strong> 43 adhérents contre 61 %.</li>
+    <li><strong>Oublier le signe.</strong> Une baisse donne une variation et un taux négatifs.</li>
+    <li><strong>Croire qu'une baisse de 20 % se rattrape par +20 %.</strong> Il faut +25 % (exercice 5).</li>
+  </ul>
+</section>
+
+<section id="exercices">
+  <h2><span class="num">06</span>Exercices</h2>
+  <div class="ex"><h3>Exercice 1 <span class="lvl f">facile</span></h3>
+    <p>Un jean passe de 50 € à 40 €. Calcule la variation absolue et le taux d'évolution.</p>
+    <details class="corr"><summary>Voir la correction</summary><div>40 − 50 = −10 €. Taux : −10 ÷ 50 = −0,20, soit −20 %.</div></details></div>
+  <div class="ex"><h3>Exercice 2 <span class="lvl f">facile</span></h3>
+    <p>Un salaire de 1 800 € augmente de 3 %. Nouveau salaire ?</p>
+    <details class="corr"><summary>Voir la correction</summary><div>CM = 1,03. 1 800 × 1,03 = 1 854 €.</div></details></div>
+  <div class="ex"><h3>Exercice 3 <span class="lvl m">moyen</span></h3>
+    <p>Après une hausse de 25 %, un loyer vaut 750 €. Quel était le loyer avant ?</p>
+    <details class="corr"><summary>Voir la correction</summary><div>750 ÷ 1,25 = 600 €. Vérification : 600 × 1,25 = 750.</div></details></div>
+  <div class="ex"><h3>Exercice 4 <span class="lvl m">moyen</span></h3>
+    <p>Une action baisse de 10 % puis monte de 10 %. Évolution globale ?</p>
+    <details class="corr"><summary>Voir la correction</summary><div>0,90 × 1,10 = 0,99 ; 0,99 − 1 = −0,01 : baisse de 1 %, pas 0 %.</div></details></div>
+  <div class="ex"><h3>Exercice 5 <span class="lvl d">plus difficile</span></h3>
+    <p>Un prix a baissé de 20 %. Quelle hausse pour revenir au prix de départ ?</p>
+    <details class="corr"><summary>Voir la correction</summary><div>CM réciproque = 1 ÷ 0,80 = 1,25 : hausse de 25 %. Exemple : 100 € → 80 € → 80 × 1,25 = 100 €.</div></details></div>
+</section>
+
+<section id="cahier">
+  <h2><span class="num">07</span>Pages du cahier</h2>
+  <div class="tbl"><table class="small"><thead><tr><th>Scan</th><th>Contenu</th></tr></thead><tbody>
+    <tr><td class="mono">IMG_2456</td><td>« Variation absolue et relative » : association, prix initial, coefficient multiplicateur</td></tr>
+    <tr><td class="mono">IMG_2457</td><td>Définitions : proportion, variation absolue, variation relative</td></tr>
+    <tr><td class="mono">IMG_2452</td><td>Fiche d'exercices, questions 46 à 65 (pourcentages)</td></tr>
+  </tbody></table></div>
+  <aside class="ops warn"><b class="t">À vérifier dans le cahier</b><ul>
+    <li>IMG_2457 : la variation relative est écrite « (Vf − Vi) / V ». Il faut diviser par <strong>Vi</strong>.</li>
+    <li>IMG_2456 : « T = CM × CM2 » donne le coefficient global, pas le taux. Taux global = ce produit − 1.</li>
+    <li>IMG_2456 : « −70 / 0,0875 = 800 » mélange les signes : 70 ÷ 0,0875 = 800 (hausse) ou (−70) ÷ (−0,0875) = 800 (baisse).</li>
+    <li>Second coefficient 2019 → 2020 « × 0,20 » mal lisible : sans doute 0,80 (baisse de 20 %).</li>
+  </ul></aside>
+</section>
+<footer>Première Académie · Mathématiques · mis à jour le 5 décembre 2026. <a href="../index.html">Retour aux briques</a></footer>
+</main></div>
+<script>
+document.querySelectorAll('[data-done]').forEach(function(box){
+  var k='pa-done-'+box.dataset.done;
+  try{box.checked=localStorage.getItem(k)==='1';}catch(e){}
+  box.addEventListener('change',function(){try{localStorage.setItem(k,box.checked?'1':'0');}catch(e){}});
+});
+document.querySelectorAll('[data-badge]').forEach(function(el){
+  try{if(localStorage.getItem('pa-done-'+el.dataset.badge)==='1'){el.textContent='✓ compris';el.classList.add('complet');}}catch(e){}
+});
+</script>
+</body></html>

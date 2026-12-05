@@ -1,0 +1,154 @@
+<section id="idee">
+  <h2><span class="num">01</span>L'idée du chapitre</h2>
+  <p>On regarde souvent un groupe entier, mais parfois on veut se limiter à une partie : « parmi les filles », « sachant que la trottinette vient de l'usine A ». Ce chapitre apprend à lire un tableau croisé et à calculer des fréquences sur tout le groupe ou sur une partie seulement. Ensuite, on passe aux probabilités : la probabilité qu'un événement arrive quand on sait déjà qu'un autre est arrivé. Cela sert par exemple à juger un contrôle qualité ou un test médical.</p>
+</section>
+
+<section id="vocabulaire">
+  <h2><span class="num">02</span>Vocabulaire</h2>
+  <p>Exemple fil rouge (cahier) : 1 000 trottinettes, 600 de l'usine A et 400 de l'usine B ; 38 ont un défaut.</p>
+  <dl class="gl">
+    <div><dt>Population de référence E</dt><dd>Le groupe entier dont on parle (les 1 000 trottinettes).</dd></div>
+    <div><dt>Sous-population A</dt><dd>Une partie de ce groupe (les 600 de l'usine A).</dd></div>
+    <div><dt>Fréquence de A dans E</dt><dd>Effectif de A ÷ effectif de E : 600 ÷ 1 000 = 0,6.</dd></div>
+    <div><dt>Intersection A ∩ B</dt><dd>« A inter B » : ceux qui sont <strong>à la fois</strong> dans A et dans B. C'est le ET.</dd></div>
+    <div><dt>Réunion A ∪ B</dt><dd>« A union B » : ceux qui sont dans A, ou dans B, ou dans les deux. C'est le OU.</dd></div>
+    <div><dt>Contraire Ā</dt><dd>« A barre » : tous ceux qui ne sont pas dans A. C'est le NON.</dd></div>
+    <div><dt>Fréquence marginale</dt><dd>Un total du tableau (dans la marge) ÷ effectif total. On regarde tout le monde.</dd></div>
+    <div><dt>Fréquence conditionnelle</dt><dd>On se limite à une ligne ou une colonne. Mots repères : « parmi », « sachant que ».</dd></div>
+    <div><dt>Événement, univers Ω</dt><dd>Ce qui peut arriver lors d'un tirage au hasard (D : « elle a un défaut ») ; Ω = tous les résultats possibles.</dd></div>
+    <div><dt>Probabilité conditionnelle P<sub>A</sub>(B)</dt><dd>« Probabilité de B sachant A » : on sait que A est réalisé. Le A en bas indique le groupe auquel on se limite.</dd></div>
+    <div><dt>Arbre pondéré</dt><dd>Un schéma en branches avec une probabilité sur chaque branche.</dd></div>
+  </dl>
+</section>
+
+<section id="retenir">
+  <h2><span class="num">03</span>À retenir</h2>
+  <div class="rule"><b class="t">Règles et formules</b><ul>
+    <li><strong>Fréquence</strong> : f = effectif de A ÷ effectif de E, toujours <strong>0 ≤ f ≤ 1</strong>.</li>
+    <li><strong>Fréquence marginale</strong> = total d'une ligne (ou colonne) ÷ effectif total.</li>
+    <li><strong>Fréquence conditionnelle</strong> = effectif de la case ÷ total de la ligne (ou colonne) du groupe auquel on se limite. « Parmi… » → ce groupe va au dénominateur.</li>
+    <li><strong>Probabilité conditionnelle</strong>, avec P(A) ≠ 0 : P<sub>A</sub>(B) = P(A ∩ B) ÷ P(A).</li>
+    <li><strong>Formule du produit</strong> : P(A ∩ B) = P(A) × P<sub>A</sub>(B) = P(B) × P<sub>B</sub>(A).</li>
+    <li><strong>Propriétés</strong> : 0 ≤ P<sub>A</sub>(B) ≤ 1 et P<sub>A</sub>(B̄) = 1 − P<sub>A</sub>(B).</li>
+    <li><strong>Ne pas confondre</strong> : P(A ∩ B) = A et B sur tout le monde ; P<sub>A</sub>(B) = B parmi les A ; P<sub>B</sub>(A) = A parmi les B.</li>
+    <li><strong>Arbre</strong> : on <strong>multiplie</strong> le long d'un chemin ; les branches qui partent d'un même point font 1 au total.</li>
+  </ul></div>
+  <div class="formula">P<sub>A</sub>(B) = P(A ∩ B) ÷ P(A) &nbsp;&nbsp;(avec P(A) ≠ 0)</div>
+</section>
+
+<section id="exemples">
+  <h2><span class="num">04</span>Exemples résolus</h2>
+  <h3>Exemple 1 (cahier) : marginale ou conditionnelle ?</h3>
+  <p>Sur 100 élèves, 60 font du sport. Parmi les 40 filles, 30 font du sport.</p>
+  <ul><li>Marginale (tout le lycée) : 60 ÷ 100 = 60 %.</li><li>Conditionnelle <strong>parmi les filles</strong> : 30 ÷ 40 = 75 %.</li></ul>
+  <h3>Exemple 2 (cahier) : le tableau CDD / CDI</h3>
+  <div class="tbl"><table class="small"><thead><tr><th></th><th>Ouvriers</th><th>Cadres</th><th>Total</th></tr></thead><tbody>
+    <tr><td>CDD</td><td>145</td><td>96</td><td>241</td></tr><tr><td>CDI</td><td>223</td><td>112</td><td>335</td></tr><tr><td>Total</td><td>368</td><td>208</td><td>576</td></tr></tbody></table></div>
+  <ol>
+    <li>Marginale des CDD : 241 ÷ 576 ≈ 42 %.</li>
+    <li>Marginale des cadres : 208 ÷ 576 ≈ 36 %.</li>
+    <li>« Ouvriers ET CDD » : 145 ÷ 576 ≈ 25 %.</li>
+    <li>Ouvriers <strong>parmi les CDI</strong> : 223 ÷ 335 ≈ 67 %.</li>
+    <li>CDD <strong>parmi les cadres</strong> : 96 ÷ 208 ≈ <strong>46 %</strong> (le cahier indique 36 %, c'est une erreur).</li>
+  </ol>
+  <h3>Exemple 3 (fiche d'activité) : les trottinettes</h3>
+  <p>60 % des 1 000 trottinettes viennent de A, les autres de B. Dans A, 5 % ont un défaut ; dans B, 2 %.</p>
+  <ol>
+    <li>Tableau : A = 600, B = 400. Défauts : 30 et 8, soit 38. Sans défaut : 570 et <strong>392</strong>, soit 962.</li>
+    <li>P(A ∩ D) = 30 ÷ 1 000 = 0,03.</li>
+    <li>P(D) = 38 ÷ 1 000 = 0,038.</li>
+    <li>P<sub>A</sub>(D) : parmi les 600 de A, 30 ÷ 600 = 0,05 (les 5 % de l'énoncé).</li>
+    <li>P<sub>D</sub>(A) : parmi les 38 défectueuses, 30 ÷ 38 ≈ 0,79.</li>
+  </ol>
+  <aside class="ops"><b class="t">Le piège</b><p>Les questions 4 et 5 se ressemblent, mais les réponses sont très différentes (5 % contre 79 %) : le groupe de départ n'est pas le même.</p></aside>
+  <h3>Exemple 4 (cahier, inachevé) : vélo et sport, avec un arbre</h3>
+  <p>45 % des élèves viennent à vélo (V). Parmi eux, 60 % font du sport en club (S). Parmi les autres, 30 %.</p>
+  <figure><div class="fig">
+  <svg viewBox="0 0 860 250" role="img" aria-label="Arbre pondéré : V 0,45 puis S 0,60 ; non V 0,55 puis S 0,30">
+    <circle cx="40" cy="125" r="6" class="mk"/>
+    <path class="e" d="M46 122L300 55"/><path class="e" d="M46 128L300 195"/>
+    <text class="lbl" x="150" y="80">0,45</text><text class="lbl" x="150" y="182">0,55</text>
+    <rect class="n socle" x="300" y="35" width="70" height="40" rx="8"/><text class="t" x="335" y="60" text-anchor="middle">V</text>
+    <rect class="n socle" x="300" y="175" width="70" height="40" rx="8"/><text class="t" x="335" y="200" text-anchor="middle">non V</text>
+    <path class="e" d="M370 50L560 22"/><path class="e" d="M370 60L560 88"/>
+    <path class="e" d="M370 190L560 162"/><path class="e" d="M370 200L560 228"/>
+    <text class="lbl" x="455" y="30">0,60</text><text class="lbl" x="455" y="90">0,40</text>
+    <text class="lbl" x="455" y="170">0,30</text><text class="lbl" x="455" y="230">0,70</text>
+    <rect class="n data" x="560" y="6" width="70" height="32" rx="8"/><text class="t" x="595" y="27" text-anchor="middle">S</text>
+    <rect class="n" x="560" y="72" width="70" height="32" rx="8"/><text class="t" x="595" y="93" text-anchor="middle">non S</text>
+    <rect class="n data" x="560" y="146" width="70" height="32" rx="8"/><text class="t" x="595" y="167" text-anchor="middle">S</text>
+    <rect class="n" x="560" y="212" width="70" height="32" rx="8"/><text class="t" x="595" y="233" text-anchor="middle">non S</text>
+    <text class="m" x="650" y="27">0,45 × 0,60 = 0,27</text><text class="m" x="650" y="93">0,45 × 0,40 = 0,18</text>
+    <text class="m" x="650" y="167">0,55 × 0,30 = 0,165</text><text class="m" x="650" y="233">0,55 × 0,70 = 0,385</text>
+  </svg></div><figcaption>On multiplie le long de chaque chemin ; les quatre résultats font 1 au total.</figcaption></figure>
+  <ol>
+    <li>P(V ∩ S) = 0,45 × 0,60 = 0,27.</li>
+    <li>P(non V ∩ S) = 0,55 × 0,30 = 0,165.</li>
+    <li>P(S) = 0,27 + 0,165 = 0,435 (on additionne les chemins qui finissent par S).</li>
+    <li>P<sub>S</sub>(V) = 0,27 ÷ 0,435 ≈ 0,62.</li>
+  </ol>
+</section>
+
+<section id="erreurs">
+  <h2><span class="num">05</span>Erreurs classiques</h2>
+  <ul class="errs">
+    <li><strong>Se tromper de dénominateur.</strong> « Parmi les cadres » : on divise par le total des cadres.</li>
+    <li><strong>Confondre P<sub>A</sub>(B) et P<sub>B</sub>(A).</strong> 5 % n'est pas 79 %.</li>
+    <li><strong>Confondre P(A ∩ B) et P<sub>A</sub>(B).</strong> Le ET se calcule sur tout le monde ; le « sachant » sur un sous-groupe.</li>
+    <li><strong>Oublier P(A) ≠ 0.</strong> On ne divise pas par 0.</li>
+    <li><strong>Écrire « 0,4 % » pour 0,4.</strong> 0,4 = 40 %.</li>
+    <li><strong>Mal remplir un tableau croisé.</strong> Vérifier que lignes et colonnes retombent sur les totaux.</li>
+    <li><strong>Additionner le long d'un chemin.</strong> Le long d'un chemin on multiplie ; on additionne des chemins différents.</li>
+  </ul>
+</section>
+
+<section id="exercices">
+  <h2><span class="num">06</span>Exercices</h2>
+  <div class="ex"><h3>Exercice 1 <span class="lvl f">facile</span></h3>
+    <p>Dans une classe de 30 élèves, 12 sont demi-pensionnaires. Donne leur fréquence en fraction irréductible, en décimal et en pourcentage.</p>
+    <details class="corr"><summary>Voir la correction</summary><div>12 ÷ 30 = 2/5 = 0,4 = 40 %.</div></details></div>
+  <div class="ex"><h3>Exercice 2 <span class="lvl f">facile</span></h3>
+    <p>250 personnes interrogées sur leur boisson du matin :</p>
+    <div class="tbl"><table class="small"><thead><tr><th></th><th>Thé</th><th>Café</th><th>Total</th></tr></thead><tbody>
+      <tr><td>Moins de 30 ans</td><td>40</td><td>60</td><td>100</td></tr><tr><td>30 ans et plus</td><td>45</td><td>105</td><td>150</td></tr><tr><td>Total</td><td>85</td><td>165</td><td>250</td></tr></tbody></table></div>
+    <ol><li>Fréquence marginale des buveurs de thé ?</li><li>Fréquence des buveurs de thé parmi les moins de 30 ans ?</li><li>Parmi les buveurs de thé, proportion de moins de 30 ans ?</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div><ol><li>85 ÷ 250 = 0,34 = 34 %.</li><li>40 ÷ 100 = 40 %.</li><li>40 ÷ 85 ≈ 47 %.</li></ol></div></details></div>
+  <div class="ex"><h3>Exercice 3 <span class="lvl m">moyen</span></h3>
+    <p>On choisit au hasard une personne de l'exercice 2. T : « elle boit du thé », J : « elle a moins de 30 ans ». Calcule P(T ∩ J), P<sub>J</sub>(T) et P<sub>T</sub>(J). Vérifie que P<sub>J</sub>(T) = P(T ∩ J) ÷ P(J).</p>
+    <details class="corr"><summary>Voir la correction</summary><div>P(T ∩ J) = 40 ÷ 250 = 0,16. P<sub>J</sub>(T) = 0,4. P<sub>T</sub>(J) ≈ 0,47. P(J) = 0,4 et 0,16 ÷ 0,4 = 0,4.</div></details></div>
+  <div class="ex"><h3>Exercice 4 <span class="lvl m">moyen</span></h3>
+    <p>Ville de 10 000 habitants : 2 % sont malades. Un test est positif chez 95 % des malades et chez 10 % des non-malades.</p>
+    <ol><li>Construis le tableau croisé.</li><li>Une personne est positive. Probabilité qu'elle soit vraiment malade ?</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div>
+      <div class="tbl"><table class="small"><thead><tr><th></th><th>Positif</th><th>Négatif</th><th>Total</th></tr></thead><tbody>
+        <tr><td>Malade</td><td>190</td><td>10</td><td>200</td></tr><tr><td>Non malade</td><td>980</td><td>8 820</td><td>9 800</td></tr><tr><td>Total</td><td>1 170</td><td>8 830</td><td>10 000</td></tr></tbody></table></div>
+      <p>190 ÷ 1 170 ≈ 0,16 : seulement 16 % des positifs sont malades, car la maladie est rare.</p></div></details></div>
+  <div class="ex"><h3>Exercice 5 <span class="lvl d">plus difficile</span></h3>
+    <p>70 % des élèves ont un téléphone Android (A). Parmi eux, 40 % jouent tous les jours (J) ; parmi les autres, 60 %.</p>
+    <ol><li>Dessine l'arbre.</li><li>P(A ∩ J) ?</li><li>P(J) ?</li><li>Un élève joue tous les jours : probabilité qu'il ait un Android ?</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div><ol>
+      <li>A (0,7) puis J (0,4) / non J (0,6) ; non A (0,3) puis J (0,6) / non J (0,4).</li>
+      <li>0,7 × 0,4 = 0,28.</li><li>0,28 + 0,3 × 0,6 = 0,28 + 0,18 = 0,46.</li><li>0,28 ÷ 0,46 ≈ 0,61.</li></ol></div></details></div>
+</section>
+
+<section id="cahier">
+  <h2><span class="num">07</span>Pages du cahier</h2>
+  <div class="tbl"><table class="small"><thead><tr><th>Scan</th><th>Contenu</th></tr></thead><tbody>
+    <tr><td class="mono">IMG_2458 / 2459</td><td>Début du chapitre 3, « Fréquence » (photos identiques)</td></tr>
+    <tr><td class="mono">IMG_2460</td><td>Exemple, propriété, réunion et intersection</td></tr>
+    <tr><td class="mono">IMG_2461</td><td>Fréquence marginale, fréquence conditionnelle</td></tr>
+    <tr><td class="mono">IMG_2462</td><td>Exercices 1 et 2 (énoncés absents)</td></tr>
+    <tr><td class="mono">IMG_2464</td><td>Tableau CDD / CDI</td></tr>
+    <tr><td class="mono">IMG_2465</td><td>Activité « réseaux sociaux »</td></tr>
+    <tr><td class="mono">IMG_2467 / 2466</td><td>Activité « trottinettes » et sa correction</td></tr>
+    <tr><td class="mono">IMG_2468</td><td>Définition de la probabilité conditionnelle, exemple vélo</td></tr>
+  </tbody></table></div>
+  <aside class="ops warn"><b class="t">Erreurs repérées dans le cahier</b><ul>
+    <li>IMG_2458 : « 0 &lt; f &lt; 1 » → 0 ≤ f ≤ 1.</li>
+    <li>IMG_2464 : 96 ÷ 208 ≈ 0,46 (pas 0,36) ; le 0,36 de la question 1 est la marginale des cadres.</li>
+    <li>IMG_2465 : question 2 → 96 ÷ 400 = 24 % (pas 45 %) ; question 3 → 40 % (pas 0,4 %) ; question 4 → 96 ÷ 210 ≈ 0,457 (le cahier fait 96 ÷ 180, l'inverse). Question 5 : 76 ÷ 160 = 0,475.</li>
+    <li>IMG_2466-2467 : usine B sans défaut = 392, pas 398. Notations : P<sub>A</sub>(D) et P<sub>D</sub>(A).</li>
+    <li>IMG_2468 : « P(A) = 0 » → P(A) ≠ 0 ; « P<sub>A</sub>(B) = 1 − P<sub>A</sub>(B) » → P<sub>A</sub>(B̄) = 1 − P<sub>A</sub>(B) ; « 0 ≤ P(B) ≤ 1 » → 0 ≤ P<sub>A</sub>(B) ≤ 1.</li>
+  </ul></aside>
+  <aside class="ops"><b class="t">À venir au programme</b><p>Indépendance de deux événements, répétition d'épreuves de Bernoulli avec un arbre.</p></aside>
+</section>

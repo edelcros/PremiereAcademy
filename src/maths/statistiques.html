@@ -1,0 +1,129 @@
+<section id="idee">
+  <h2><span class="num">01</span>L'idée du chapitre</h2>
+  <p>Quand on a beaucoup de chiffres (des températures, des réponses à un sondage), une liste brute ne dit rien. Ce chapitre apprend à les ranger dans un tableau, puis à les dessiner pour comparer d'un coup d'œil. On étudie souvent deux informations à la fois sur les mêmes personnes, par exemple la classe et le réseau social préféré. C'est la base des chapitres de probabilités qui suivent.</p>
+</section>
+
+<section id="vocabulaire">
+  <h2><span class="num">02</span>Vocabulaire</h2>
+  <p>Partons d'un exemple : on interroge les 400 élèves d'un lycée sur leur classe et leur réseau social préféré.</p>
+  <dl class="gl">
+    <div><dt>Population, individu</dt><dd>Le groupe étudié (les 400 élèves). Chaque élève est un individu.</dd></div>
+    <div><dt>Caractère</dt><dd>L'information relevée. « Réseau social » est qualitatif (une catégorie) ; « température » est quantitatif (un nombre).</dd></div>
+    <div><dt>Effectif</dt><dd>Combien d'individus dans une catégorie (84 élèves de Première préfèrent Instagram). Effectif total : tout le monde (400).</dd></div>
+    <div><dt>Fréquence</dt><dd>La part d'une catégorie dans le total : 84 sur 400 = 0,21 = 21 %.</dd></div>
+    <div><dt>Tableau croisé</dt><dd>Un caractère en lignes, l'autre en colonnes. Les totaux sont dans la dernière ligne et la dernière colonne : les marges.</dd></div>
+    <div><dt>Diagramme en barres</dt><dd>Une barre par catégorie, sa hauteur montre l'effectif (le cahier dit « en bâtons »).</dd></div>
+    <div><dt>Diagramme circulaire</dt><dd>Le « camembert » : des parts proportionnelles aux effectifs. Semi-circulaire : la même chose sur un demi-disque.</dd></div>
+    <div><dt>Nuage de points</dt><dd>Pour deux caractères chiffrés (année et température) : chaque individu devient un point du repère.</dd></div>
+    <div><dt>Moyenne</dt><dd>La valeur « équitable » si tout le monde avait pareil.</dd></div>
+    <div><dt>Écart-type σ</dt><dd>Dit si les valeurs sont serrées autour de la moyenne (petit σ) ou très étalées (grand σ). Rappel de Seconde.</dd></div>
+  </dl>
+</section>
+
+<section id="retenir">
+  <h2><span class="num">03</span>À retenir</h2>
+  <div class="rule"><b class="t">Règles et formules</b><ul>
+    <li><strong>Fréquence</strong> = effectif de la catégorie ÷ effectif total. Toujours entre 0 et 1 (entre 0 % et 100 %).</li>
+    <li><strong>Angle d'une part (circulaire)</strong> = effectif ÷ effectif total × 360°.</li>
+    <li><strong>Angle d'une part (semi-circulaire)</strong> = effectif ÷ effectif total × 180°.</li>
+    <li><strong>Contrôle</strong> : la somme des angles fait 360° (ou 180°).</li>
+    <li><strong>Nuage de points</strong> : 1er caractère en abscisse (horizontal), 2e en ordonnée (vertical). On légende les axes et <strong>on ne relie pas les points</strong>.</li>
+    <li><strong>Point moyen</strong> : abscisse = moyenne des x, ordonnée = moyenne des y.</li>
+    <li><strong>Écart-type</strong> : petit = série homogène ; grand = série hétérogène ; nul = toutes les valeurs identiques.</li>
+  </ul></div>
+  <div class="formula">σ = √( (1/N) × somme des (xᵢ − x̄)² )</div>
+  <p>En mots : on calcule l'écart de chaque valeur à la moyenne, on le met au carré, on fait la moyenne de ces carrés (la variance), puis on prend la racine carrée. La calculatrice le fait directement.</p>
+</section>
+
+<section id="exemples">
+  <h2><span class="num">04</span>Exemples résolus</h2>
+  <h3>Exemple 1 (cahier) : le camembert des fromages</h3>
+  <p>On a demandé à 92 personnes leur fromage préféré.</p>
+  <div class="tbl"><table class="small"><thead><tr><th>Fromage</th><th>Camembert</th><th>Gruyère</th><th>Chèvre</th><th>Mozzarella</th><th>Total</th></tr></thead>
+  <tbody><tr><td>Effectif</td><td>25</td><td>30</td><td>15</td><td>22</td><td>92</td></tr></tbody></table></div>
+  <ol>
+    <li>Effectif total : 25 + 30 + 15 + 22 = 92.</li>
+    <li>Le disque fait 360°. Camembert : 25 ÷ 92 × 360 ≈ 97,8°.</li>
+    <li>Gruyère ≈ 117,4° ; Chèvre ≈ 58,7° ; Mozzarella ≈ 86,1°.</li>
+    <li>Contrôle : 97,8 + 117,4 + 58,7 + 86,1 = 360°.</li>
+    <li>On trace chaque angle au rapporteur, depuis le centre, et on écrit le nom dans chaque part.</li>
+  </ol>
+  <h3>Exemple 2 (cahier) : le semi-circulaire</h3>
+  <p>Même chose sur 180° : Camembert ≈ 48,9° ; Gruyère ≈ 58,7° ; Chèvre ≈ 29,3° ; Mozzarella ≈ 43,0°. Total ≈ 180° (les arrondis font 179,9). Astuce : chaque angle est la moitié de celui du camembert.</p>
+  <h3>Exemple 3 (cahier) : températures à Mâcon</h3>
+  <div class="tbl"><table><thead><tr><th>Année</th><th>2008</th><th>2009</th><th>2010</th><th>2011</th><th>2012</th><th>2013</th><th>2014</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th></tr></thead>
+  <tbody><tr><td>°C</td><td>11,8</td><td>12,4</td><td>11,3</td><td>13,1</td><td>12,4</td><td>11,6</td><td>13,2</td><td>13,3</td><td>12,3</td><td>12,8</td><td>13,7</td></tr></tbody></table></div>
+  <ol>
+    <li>On légende les axes : années en abscisse, températures en ordonnée.</li>
+    <li>Pour 2008 : on part de 2008 sur l'axe horizontal, on monte jusqu'à 11,8 et on met une croix.</li>
+    <li>Pareil pour les 11 années, sans relier.</li>
+    <li>Lecture : la plus chaude est 2018 (13,7 °C), la plus fraîche 2010 (11,3 °C). Les croix montent un peu : il fait plutôt de plus en plus chaud.</li>
+  </ol>
+  <h3>Exemple 4 : lire un écart-type</h3>
+  <p>Ana a 8, 10, 12 et Léo 4, 10, 16 : même moyenne de 10.</p>
+  <ul>
+    <li>Ana : écarts −2, 0, 2 ; carrés 4, 0, 4 ; moyenne 8 ÷ 3 ≈ 2,67 ; σ ≈ 1,6.</li>
+    <li>Léo : écarts −6, 0, 6 ; carrés 36, 0, 36 ; moyenne 24 ; σ ≈ 4,9.</li>
+  </ul>
+  <p>Les notes de Léo sont bien plus irrégulières : son écart-type est trois fois plus grand.</p>
+</section>
+
+<section id="erreurs">
+  <h2><span class="num">05</span>Erreurs classiques</h2>
+  <ul class="errs">
+    <li><strong>Oublier de diviser par le total.</strong> 25 × 360 n'a pas de sens : c'est 25 ÷ 92 × 360.</li>
+    <li><strong>Ne pas vérifier la somme des angles.</strong> Si on ne retombe pas sur 360° (ou 180°), il y a une erreur.</li>
+    <li><strong>Relier les points d'un nuage.</strong> Un nuage reste un nuage de croix.</li>
+    <li><strong>Axes sans légende ni unité.</strong> Toujours écrire ce que représente chaque axe.</li>
+    <li><strong>Confondre effectif et fréquence.</strong> 84 personnes contre 0,21 (21 %).</li>
+    <li><strong>Écart-type : oublier le carré ou la racine.</strong></li>
+  </ul>
+</section>
+
+<section id="exercices">
+  <h2><span class="num">06</span>Exercices</h2>
+  <div class="ex"><h3>Exercice 1 <span class="lvl f">facile</span></h3>
+    <p>Dans un club, 18 élèves font du foot, 12 du basket et 6 du tennis. Calcule l'angle de chaque sport dans un diagramme circulaire.</p>
+    <details class="corr"><summary>Voir la correction</summary><div>Total : 36. Foot : 18 ÷ 36 × 360 = 180°. Basket : 120°. Tennis : 60°. Contrôle : 360°.</div></details></div>
+  <div class="ex"><h3>Exercice 2 <span class="lvl f">facile</span></h3>
+    <p>Même club : calcule les angles pour un diagramme semi-circulaire.</p>
+    <details class="corr"><summary>Voir la correction</summary><div>On remplace 360 par 180 : foot 90°, basket 60°, tennis 30°.</div></details></div>
+  <div class="ex"><h3>Exercice 3 <span class="lvl m">moyen</span></h3>
+    <p>Un lycée de 200 élèves compte 120 filles. 70 filles et 50 garçons font du sport en club.</p>
+    <ol><li>Complète le tableau croisé (filles, garçons, total ; sport, pas de sport, total).</li><li>Quelle est la fréquence des élèves qui font du sport en club ?</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div>
+      <p>Filles : 70 sport, 50 non. Garçons : 80 au total, 50 sport, 30 non.</p>
+      <div class="tbl"><table class="small"><thead><tr><th></th><th>Sport</th><th>Pas de sport</th><th>Total</th></tr></thead><tbody>
+      <tr><td>Filles</td><td>70</td><td>50</td><td>120</td></tr><tr><td>Garçons</td><td>50</td><td>30</td><td>80</td></tr><tr><td>Total</td><td>120</td><td>80</td><td>200</td></tr></tbody></table></div>
+      <p>Fréquence : 120 ÷ 200 = 0,6 = 60 %.</p></div></details></div>
+  <div class="ex"><h3>Exercice 4 <span class="lvl m">moyen</span></h3>
+    <p>Heures de révision et note de cinq élèves : (1 ; 8), (2 ; 10), (3 ; 11), (4 ; 13), (5 ; 14).</p>
+    <ol><li>Comment placer ces points ?</li><li>Que montre le nuage ?</li><li>Calcule le point moyen.</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div><ol>
+      <li>Heures en abscisse, notes en ordonnée ; pour (1 ; 8), on part de 1 et on monte à 8. On ne relie pas.</li>
+      <li>Les points montent : plus on révise, meilleure est la note.</li>
+      <li>Moyenne des heures : 15 ÷ 5 = 3. Moyenne des notes : 56 ÷ 5 = 11,2. Point moyen (3 ; 11,2).</li></ol></div></details></div>
+  <div class="ex"><h3>Exercice 5 <span class="lvl d">plus difficile</span></h3>
+    <p>Classe A : 9, 10, 11. Classe B : 5, 10, 15. Calcule la moyenne et l'écart-type (au centième) de chaque classe. Laquelle est la plus homogène ?</p>
+    <details class="corr"><summary>Voir la correction</summary><div>
+      <p>Moyennes : 10 et 10.</p>
+      <p>A : carrés des écarts 1, 0, 1 ; σ = √(2/3) ≈ 0,82. B : carrés 25, 0, 25 ; σ = √(50/3) ≈ 4,08.</p>
+      <p>La classe A est la plus homogène.</p></div></details></div>
+</section>
+
+<section id="cahier">
+  <h2><span class="num">07</span>Pages du cahier</h2>
+  <div class="tbl"><table class="small"><thead><tr><th>Scan</th><th>Contenu</th></tr></thead><tbody>
+    <tr><td class="mono">IMG_2450</td><td>Début du chapitre 1 : activité, objectifs, diagramme en bâtons</td></tr>
+    <tr><td class="mono">IMG_2454</td><td>Exemple des fromages, diagramme circulaire</td></tr>
+    <tr><td class="mono">IMG_2455</td><td>Diagramme semi-circulaire (inachevé)</td></tr>
+    <tr><td class="mono">IMG_2449</td><td>Fiche imprimée, partie 3 « Nuage de points »</td></tr>
+    <tr><td class="mono">IMG_2463</td><td>Rappel sur l'écart-type</td></tr>
+  </tbody></table></div>
+  <aside class="ops warn"><b class="t">Manque ou à compléter</b><ul>
+    <li>Parties 1 et 2 de la fiche imprimée non scannées.</li>
+    <li>Graphique de Mâcon vide dans le cahier.</li>
+    <li>Semi-circulaire arrêté au Gruyère : angles corrects dans l'exemple 2.</li>
+    <li>À venir au programme : ajustement affine, interpolation, filtres ET / OU / NON.</li>
+  </ul></aside>
+</section>

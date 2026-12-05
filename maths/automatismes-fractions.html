@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcul avec les fractions — Première Académie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#16212C; --muted:#5B6877; --line:#D3DAE2; --accent:#1B5FB3;
+  --socle:#2A64C4; --socle-bg:#E4EDFB;
+  --ident:#6D48B8; --ident-bg:#EEE8F9;
+  --data:#16805A; --data-bg:#E1F3EA;
+  --run:#C44A2F; --run-bg:#FBE8E3;
+  --app:#A0650F; --app-bg:#FAF0DE;
+  --pil:#4F5E6E; --pil-bg:#E7ECF1;
+  --f-disp:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#0E141B; --surface:#161F29; --ink:#E3E9EF; --muted:#9AA7B4; --line:#2C3846; --accent:#79AEF2;
+  --socle:#78A7F2; --socle-bg:#172841; --ident:#B39AEC; --ident-bg:#251D3B; --data:#55C997; --data-bg:#122B21;
+  --run:#F2917A; --run-bg:#3A1E18; --app:#E6B462; --app-bg:#332710; --pil:#A9B6C3; --pil-bg:#1E2834; color-scheme:dark }}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body)}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 64px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:14px}
+nav.toc p{font:700 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:t}
+nav.toc ol a{display:flex;gap:10px;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav.toc ol a::before{counter-increment:t;content:counter(t,decimal-leading-zero);font:500 11px/1.9 var(--f-mono);color:var(--muted)}
+nav.toc ol a:hover,nav.toc ol a:focus-visible{background:var(--surface);outline:none;box-shadow:inset 0 0 0 1px var(--line)}
+nav.toc .back{display:block;margin-bottom:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;font-weight:600}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px}nav.toc{position:static}nav.toc ol{grid-template-columns:1fr 1fr}}
+main{min-width:0}
+header.hero{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.eyebrow{font:700 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font:700 clamp(32px,5vw,50px)/1.05 var(--f-disp);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:700 28px/1.15 var(--f-disp);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance;display:flex;gap:14px;align-items:baseline}
+h2 .num{font:500 15px var(--f-mono);color:var(--accent)}
+h3{font:700 18px/1.3 var(--f-disp);margin:22px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:18px;color:var(--muted);max-width:64ch}
+section{padding-block:40px 8px;scroll-margin-top:12px}
+code,.mono{font:500 .86em var(--f-mono);background:var(--pil-bg);padding:1px 5px;border-radius:4px}
+pre{font:500 13px/1.5 var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;font-size:1em}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:4px 10px 4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
+.chip i{width:11px;height:11px;border-radius:3px;display:block}
+.chip.soon{color:var(--muted);border-style:dashed;font-weight:400}
+.c-socle{background:var(--socle)}.c-ident{background:var(--ident)}.c-data{background:var(--data)}.c-run{background:var(--run)}.c-app{background:var(--app)}.c-pil{background:var(--pil)}
+figure{margin:18px 0 16px}
+.fig{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fig svg{display:block;width:100%;min-width:860px;height:auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;max-width:80ch}
+aside.ops{border-left:3px solid var(--accent);background:var(--surface);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;max-width:80ch}
+aside.ops b.t{display:block;font:700 11.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+aside.ops ul{margin:0;padding-left:18px}
+aside.ops li{margin:3px 0}
+aside.ops p:last-child{margin-bottom:0}
+aside.ana{border-color:var(--app)} aside.ana b.t{color:var(--app)}
+aside.warn{border-color:var(--run)} aside.warn b.t{color:var(--run)}
+svg .t{font:600 13.5px var(--f-body);fill:var(--ink)}
+svg .s{font:400 12px var(--f-body);fill:var(--muted)}
+svg .h{font:700 11.5px var(--f-body);letter-spacing:.09em;fill:var(--muted)}
+svg .m{font:500 11px var(--f-mono);fill:var(--muted)}
+svg .lbl{font:600 11.5px var(--f-body);fill:var(--ink);stroke:var(--surface);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+svg .n{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+svg .n.socle{fill:var(--socle-bg);stroke:var(--socle)} svg .n.ident{fill:var(--ident-bg);stroke:var(--ident)}
+svg .n.data{fill:var(--data-bg);stroke:var(--data)} svg .n.run{fill:var(--run-bg);stroke:var(--run)}
+svg .n.app{fill:var(--app-bg);stroke:var(--app)} svg .n.pil{fill:var(--pil-bg);stroke:var(--pil)}
+svg .e{fill:none;stroke:var(--muted);stroke-width:1.6}
+svg .e.d{stroke-dasharray:5 4}
+svg .life{stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 4}
+svg .mk{fill:var(--muted)}
+svg .bar{fill:var(--pil)} svg .bar.now{fill:var(--ident)} svg .bar.next{fill:var(--app)} svg .bar.end{fill:var(--run)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.card h3{margin-top:0}
+.card .tag{font:500 11px var(--f-mono);color:var(--muted)}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+.card li{margin:3px 0}
+.card p{font-size:14.5px;margin-bottom:6px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font:700 11.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0;list-style:none;padding:0;counter-reset:s}
+.steps li{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--ident);border-radius:8px;padding:10px 12px;font-size:14px;min-width:0}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:500 12px var(--f-mono);color:var(--ident)}
+.steps li strong{display:block;font-size:14.5px}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px;margin:18px 0}
+@media (max-width:700px){.arch{grid-template-columns:minmax(0,1fr)}.layer{grid-template-columns:minmax(0,1fr)!important}}
+.layers{display:grid;gap:10px;min-width:0}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:stretch}
+.layer>h4{margin:0;font:700 13px/1.25 var(--f-body);padding:10px;border-radius:8px;display:flex;align-items:center}
+.cells{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.cell{flex:1 1 130px;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:13.5px;font-weight:600;min-width:0;color:var(--ink);text-decoration:none}
+.cell small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+a.cell{border-width:2px;box-shadow:0 2px 0 var(--line)}
+a.cell small{color:var(--accent);font-weight:600}
+a.cell:hover,a.cell:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.Lp>h4{background:var(--pil-bg)} .Lp .cell{border-color:var(--pil)}
+.La>h4{background:var(--app-bg)} .La .cell{border-color:var(--app)}
+.Ld>h4{background:var(--data-bg)} .Ld .cell{border-color:var(--data)}
+.Li>h4{background:var(--ident-bg)} .Li .cell{border-color:var(--ident)}
+.Ls>h4{background:var(--socle-bg)} .Ls .cell{border-color:var(--socle)}
+.side{background:var(--run-bg);border:1px dashed var(--run);border-radius:8px;padding:12px;font-size:13.5px;display:flex;flex-direction:column;gap:8px}
+.side strong{font-size:13px}
+.side .cell{flex:0 0 auto;border-color:var(--run)}
+.qs{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:86ch}
+.qs li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.qs li span{display:block;color:var(--muted);font-size:14px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.three .card.old{border-top:3px solid var(--run)} .three .card.std{border-top:3px solid var(--data)} .three .card.nxt{border-top:3px solid var(--app)}
+.gl-tools input{font:400 16px var(--f-body);padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:min(360px,100%);margin:6px 0 14px}
+dl.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:0}
+dl.gl div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+dl.gl dt{font-weight:700;font-size:15px}
+dl.gl dd{margin:2px 0 0;color:var(--muted)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+
+.subj{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.state{font:600 11.5px var(--f-body);letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);white-space:nowrap}
+.state.encours{color:var(--app);border-color:var(--app);background:var(--app-bg)}
+.state.complet{color:var(--data);border-color:var(--data);background:var(--data-bg)}
+.cell .ch{font:500 11px var(--f-mono);color:var(--muted);display:block}
+.brick-desc{font-size:12.5px;font-weight:400;color:var(--muted);display:block;margin-top:4px}
+.empty{flex:1 1 100%;font-size:13.5px;color:var(--muted);border:1px dashed var(--line);border-radius:7px;padding:8px 10px}
+.rule{background:var(--surface);border:2px solid var(--socle);border-radius:12px;padding:16px 20px;margin:16px 0;max-width:86ch}
+.rule b.t{display:block;font:700 11.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--socle);margin-bottom:8px}
+.rule ul{margin:0;padding-left:18px}.rule li{margin:6px 0}
+.formula{font:600 17px/1.5 var(--f-body);text-align:center;background:var(--socle-bg);border-radius:8px;padding:10px 14px;margin:12px 0;max-width:86ch}
+.ex{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--data);border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0;max-width:86ch}
+.ex h3{margin-top:0}
+.ex ol,.ex ul{margin:6px 0;padding-left:22px}.ex li{margin:4px 0}
+.lvl{font:600 11.5px var(--f-body);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.lvl.f{background:var(--data-bg);color:var(--data)}.lvl.m{background:var(--app-bg);color:var(--app)}.lvl.d{background:var(--run-bg);color:var(--run)}
+details.corr{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.corr summary{cursor:pointer;font-weight:700;color:var(--accent);list-style:none}
+details.corr summary::before{content:"▸ ";}
+details.corr[open] summary::before{content:"▾ ";}
+details.corr>div{margin-top:8px;background:var(--data-bg);border-radius:8px;padding:10px 14px}
+.errs{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:86ch}
+.errs li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--run);border-radius:0 8px 8px 0;padding:10px 14px}
+.done-box{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:600}
+.done-box input{width:20px;height:20px;accent-color:var(--data)}
+td:first-child{font-weight:400}
+table.small{min-width:0}
+.layer>h4{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+div.cell{border-style:dashed!important;background:transparent;color:var(--muted)}
+</style></head><body>
+<div class="wrap">
+<nav class="toc" aria-label="Sommaire">
+  <a class="back" href="../index.html">← Retour à Première Académie</a>
+  <p>Sommaire</p>
+  <ol><li><a href="#idee">L&#x27;idée</a></li><li><a href="#vocabulaire">Vocabulaire</a></li><li><a href="#retenir">À retenir</a></li><li><a href="#exemples">Exemples résolus</a></li><li><a href="#erreurs">Erreurs classiques</a></li><li><a href="#exercices">Exercices</a></li><li><a href="#cahier">Pages du cahier</a></li></ol>
+</nav>
+<main>
+<header class="hero">
+  <p class="eyebrow">Mathématiques · Automatismes — toute l&#x27;année · Auto.</p>
+  <h1>Calcul avec les fractions</h1>
+  <p class="lead">Priorités, fractions, changements d&#x27;écriture.</p>
+  <label class="done-box"><input type="checkbox" data-done="automatismes-fractions"> J'ai compris cette leçon</label>
+</header><section id="idee">
+  <h2><span class="num">01</span>L'idée</h2>
+  <p>Les automatismes sont des calculs courts à savoir faire vite, souvent sans calculatrice. Ils servent dans tous les chapitres : une probabilité, une fréquence ou un taux s'écrit souvent en fraction. Cette leçon reprend les calculs de fractions de la fiche imprimée du cahier ; les pourcentages de la même fiche sont dans la leçon <a href="evolutions-variations.html">Évolutions et variations</a>.</p>
+</section>
+
+<section id="vocabulaire">
+  <h2><span class="num">02</span>Vocabulaire</h2>
+  <p>Exemple : dans 3/4, on a partagé en 4 parts et on en prend 3.</p>
+  <dl class="gl">
+    <div><dt>Numérateur, dénominateur</dt><dd>Le nombre du haut (3) et celui du bas (4), jamais égal à 0.</dd></div>
+    <div><dt>Simplifier</dt><dd>Diviser le haut et le bas par un même nombre : 6/8 = 3/4.</dd></div>
+    <div><dt>Fraction irréductible</dt><dd>Une fraction qu'on ne peut plus simplifier (3/4 oui, 6/8 non).</dd></div>
+    <div><dt>Dénominateur commun</dt><dd>Un même nombre en bas pour deux fractions, nécessaire pour les additionner.</dd></div>
+    <div><dt>Inverse</dt><dd>On retourne la fraction : l'inverse de 2/5 est 5/2.</dd></div>
+    <div><dt>Priorités de calcul</dt><dd>L'ordre dans lequel on fait les opérations.</dd></div>
+    <div><dt>Écritures d'un nombre</dt><dd>1/4 = 0,25 = 25 % : trois façons d'écrire la même quantité.</dd></div>
+  </dl>
+</section>
+
+<section id="retenir">
+  <h2><span class="num">03</span>À retenir</h2>
+  <div class="rule"><b class="t">Règles</b><ul>
+    <li><strong>Priorités</strong> : parenthèses, puis × et ÷, enfin + et −.</li>
+    <li><strong>Additionner</strong> : même dénominateur, puis on additionne les numérateurs. 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2.</li>
+    <li><strong>Multiplier</strong> : haut × haut et bas × bas. 2/3 × 5/7 = 10/21. Astuce : simplifier avant.</li>
+    <li><strong>Diviser par une fraction</strong> : multiplier par son inverse. 3/4 ÷ 2/5 = 3/4 × 5/2 = 15/8.</li>
+    <li><strong>Irréductible</strong> : diviser haut et bas par le plus grand nombre qui divise les deux.</li>
+    <li><strong>Fraction → décimal → %</strong> : diviser le haut par le bas, puis × 100. 3/4 = 0,75 = 75 %.</li>
+  </ul></div>
+  <div class="formula">a/b + c/b = (a + c)/b &nbsp;·&nbsp; a/b × c/d = (a × c)/(b × d) &nbsp;·&nbsp; a/b ÷ c/d = a/b × d/c</div>
+</section>
+
+<section id="exemples">
+  <h2><span class="num">04</span>Exemples résolus</h2>
+  <h3>Exemple 1 (question 15) : (7/11 − 2/3) ÷ 2/5</h3>
+  <ol><li>Dénominateur 33 : 21/33 − 22/33 = −1/33.</li><li>÷ 2/5 = × 5/2 : −1/33 × 5/2 = −5/66 (résultat du cahier).</li></ol>
+  <h3>Exemple 2 (question 16) : 9/5 ÷ (2/7 − 7/2)</h3>
+  <ol><li>Parenthèse, dénominateur 14 : 4/14 − 49/14 = −45/14.</li><li>9/5 × (−14/45) = −126/225.</li><li>On simplifie par 9 : <strong>−14/25</strong>. Le cahier s'arrête à −126/225, non irréductible.</li></ol>
+  <h3>Exemple 3 (question 18) : 15/14 × 7/30 × 2/3</h3>
+  <ol><li>On simplifie avant : 15/30 = 1/2 et 7/14 = 1/2.</li><li>1/2 × 1/2 × 2/3 = 2/12 = 1/6.</li></ol>
+  <p>Sans simplifier : 210 ÷ 1 260 = 1/6. Le cahier trouve 1/6, mais ses étapes intermédiaires sont fausses.</p>
+  <h3>Exemple 4 (question 19) : 5/2 + 7/2 − 4 × 1/3</h3>
+  <ol><li>La multiplication d'abord : 4 × 1/3 = 4/3.</li><li>5/2 + 7/2 = 12/2 = 6.</li><li>6 − 4/3 = 18/3 − 4/3 = <strong>14/3</strong>.</li></ol>
+  <h3>Exemple 5 (questions 62 à 65) : changer d'écriture</h3>
+  <ul>
+    <li>Intrus parmi 0,25 ; 1/4 ; 5/20 ; 2,5 % : les trois premiers valent 25 %. L'intrus est 2,5 %.</li>
+    <li>Intrus parmi 10/80 ; 12,5 % ; 0,0125 ; un huitième : 10/80 = 1/8 = 12,5 %. L'intrus est 0,0125.</li>
+    <li>3/4 = 75 % et 2/5 = 40 %.</li>
+  </ul>
+</section>
+
+<section id="erreurs">
+  <h2><span class="num">05</span>Erreurs classiques</h2>
+  <ul class="errs">
+    <li><strong>Additionner les hauts et les bas.</strong> 2/3 + 5/2 ≠ 7/5 : 4/6 + 15/6 = 19/6.</li>
+    <li><strong>Oublier les priorités.</strong> Dans 5/2 + 7/2 − 4 × 1/3, on fait 4 × 1/3 en premier.</li>
+    <li><strong>Diviser sans retourner la seconde fraction.</strong> ÷ 2/5 devient × 5/2.</li>
+    <li><strong>Ne changer que le haut.</strong> 4/3 = 8/6 : on multiplie haut <strong>et</strong> bas.</li>
+    <li><strong>Rendre une fraction non simplifiée</strong> quand on demande une fraction irréductible.</li>
+    <li><strong>Perdre le signe moins</strong> en cours de route.</li>
+  </ul>
+</section>
+
+<section id="exercices">
+  <h2><span class="num">06</span>Exercices</h2>
+  <p>Donne chaque résultat en fraction irréductible.</p>
+  <div class="ex"><h3>Exercice 1 <span class="lvl f">facile</span></h3><p>2/3 + 5/6</p>
+    <details class="corr"><summary>Voir la correction</summary><div>4/6 + 5/6 = 9/6 = 3/2.</div></details></div>
+  <div class="ex"><h3>Exercice 2 <span class="lvl f">facile</span></h3><p>3/4 × 8/9</p>
+    <details class="corr"><summary>Voir la correction</summary><div>On simplifie 8 et 4 par 4, puis 3 et 9 par 3 : il reste 2/3.</div></details></div>
+  <div class="ex"><h3>Exercice 3 <span class="lvl m">moyen</span></h3><p>5/6 ÷ 10/3</p>
+    <details class="corr"><summary>Voir la correction</summary><div>5/6 × 3/10 = 15/60 = 1/4.</div></details></div>
+  <div class="ex"><h3>Exercice 4 <span class="lvl m">moyen</span></h3><p>1 − 2/5 × 5/4</p>
+    <details class="corr"><summary>Voir la correction</summary><div>2/5 × 5/4 = 10/20 = 1/2, puis 1 − 1/2 = 1/2.</div></details></div>
+  <div class="ex"><h3>Exercice 5 <span class="lvl d">plus difficile</span></h3><p>(3/4 − 1/3) ÷ 5/6</p>
+    <details class="corr"><summary>Voir la correction</summary><div>9/12 − 4/12 = 5/12, puis 5/12 × 6/5 = 30/60 = 1/2.</div></details></div>
+</section>
+
+<section id="cahier">
+  <h2><span class="num">07</span>Pages du cahier</h2>
+  <div class="tbl"><table class="small"><thead><tr><th>Scan</th><th>Contenu</th></tr></thead><tbody>
+    <tr><td class="mono">IMG_2451</td><td>Fiche imprimée page 4 : questions 1 à 19</td></tr>
+    <tr><td class="mono">IMG_2453</td><td>Corrections manuscrites des questions 15, 16, 18 et 19</td></tr>
+    <tr><td class="mono">IMG_2452</td><td>Fiche imprimée page 6 : questions 46 à 65</td></tr>
+  </tbody></table></div>
+  <aside class="ops warn"><b class="t">Erreurs et manques</b><ul>
+    <li>Question 16 : −126/225 n'est pas irréductible, la réponse est −14/25.</li>
+    <li>Question 18 : « 14 × 30 × 5 », « 210/160 » et « 21/116 » sont faux ; il faut 14 × 30 × 3 = 1 260.</li>
+    <li>Question 19 : calcul inachevé ; « − 4 × 2 » devrait être − 8/6. Réponse 14/3.</li>
+    <li>La page 5 (questions 20 à 45) n'a pas été scannée.</li>
+  </ul></aside>
+</section>
+<footer>Première Académie · Mathématiques · mis à jour le 5 décembre 2026. <a href="../index.html">Retour aux briques</a></footer>
+</main></div>
+<script>
+document.querySelectorAll('[data-done]').forEach(function(box){
+  var k='pa-done-'+box.dataset.done;
+  try{box.checked=localStorage.getItem(k)==='1';}catch(e){}
+  box.addEventListener('change',function(){try{localStorage.setItem(k,box.checked?'1':'0');}catch(e){}});
+});
+document.querySelectorAll('[data-badge]').forEach(function(el){
+  try{if(localStorage.getItem('pa-done-'+el.dataset.badge)==='1'){el.textContent='✓ compris';el.classList.add('complet');}}catch(e){}
+});
+</script>
+</body></html>
